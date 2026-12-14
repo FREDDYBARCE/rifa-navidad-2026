@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2b">
+  <meta name="description" content="Rifa Navideña 2026 - Grand Old Parr 12 Años.">
+  <title>Rifa Navideña 2026 | Grand Old Parr 12 Años</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span><span>RIFA <b>NAVIDEÑA</b><small>EDICIÓN 2026</small></span></a>
+  <a class="nav-admin" href="admin.html">Acceso administrador ↗</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> UNA EDICIÓN ESPECIAL DE NAVIDAD</div>
+      <h1>La Navidad<br>se celebra <em>con suerte.</em></h1>
+      <p>Participa por una botella de <strong>Grand Old Parr 12 Años</strong>. Elige tus números y asegura tu oportunidad.</p>
+      <div class="hero-facts">
+        <div><strong>$2</strong><span>por boleto</span></div>
+        <div><strong>2</strong><span>números por boleto</span></div>
+        <div><strong>23.12.26</strong><span>fecha del sorteo</span></div>
+      </div>
+      <a class="primary-btn" href="#seleccion">Elegir mis números <span>↓</span></a>
+    </div>
+    <div class="prize-wrap">
+      <div class="prize-glow"></div>
+      <div class="prize-card"><img src="assets/premio-old-parr.jpg" alt="Premio: botella Grand Old Parr 12 Años con su caja">
+        <div class="prize-caption"><span>EL PREMIO</span><strong>Grand Old Parr</strong><small>12 Años · Blended Scotch Whisky</small></div>
+      </div>
+      <div class="round-stamp">SORTEO<br><b>2026</b></div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Estado de la rifa">
+    <div><span class="stat-dot green"></span><strong id="available-count">—</strong><small>Disponibles</small></div>
+    <div><span class="stat-dot red"></span><strong id="sold-count">—</strong><small>Vendidos</small></div>
+    <div><span class="stat-dot gold"></span><strong id="reserved-count">—</strong><small>En reserva</small></div>
+    <div class="progress-box"><div class="progress-label"><span>Progreso de la rifa</span><b id="progress-text">Cargando…</b></div><div class="progress-track"><i id="progress-bar"></i></div></div>
+  </section>
+
+  <section class="section" id="seleccion">
+    <div class="section-heading">
+      <div><div class="eyebrow dark"><span></span> TU OPORTUNIDAD COMIENZA AQUÍ</div><h2>Elige tus números</h2><p>Selecciona números en pares. Cada 2 números forman 1 boleto de $2.</p></div>
+      <div class="legend"><span><i class="available"></i> Disponible</span><span><i class="sold"></i> Vendido</span><span><i class="reserved"></i> Reservado</span><span><i class="chosen"></i> Tu selección</span></div>
+    </div>
+    <div class="selection-layout">
+      <div class="number-panel">
+        <div class="number-tools">
+          <label class="search-box">⌕ <input id="number-search" type="search" placeholder="Buscar número (ej. 0125)" maxlength="4"></label>
+          <select id="number-filter" aria-label="Filtrar números"><option value="all">Todos los números</option><option value="available">Disponibles</option><option value="sold">Vendidos</option><option value="reserved">En reserva</option></select>
+        </div>
+        <div id="number-grid" class="number-grid"><div class="loading">Conectando con la base de datos…</div></div>
+        <div class="grid-footer"><span>Rango: 0100 – 2099</span><span>Los números se actualizan para todos los visitantes.</span></div>
+      </div>
+      <aside class="purchase-card">
+        <div class="purchase-title"><span class="cart-icon">▣</span><div><h3>Tu selección</h3><small>Arma tus boletos</small></div></div>
+        <div class="selected-summary"><strong id="selected-count">0</strong><span>números seleccionados</span></div>
+        <div class="pair-list" id="pair-list"><p class="empty-selection">Aún no has seleccionado números.<br>Elige 2 números por cada boleto.</p></div>
+        <div class="price-line"><span>Boletos</span><b id="ticket-count">0</b></div>
+        <div class="price-line"><span>Precio por boleto</span><b>$2.00</b></div>
+        <div class="total-line"><span>Total a pagar</span><strong id="total-price">$0.00</strong></div>
+        <button id="buy-button" class="primary-btn full" disabled>Continuar con la compra <span>→</span></button>
+        <p class="secure-note">⌑ Tus números se bloquearán por 10 minutos al continuar.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="details-section">
+    <div class="details-grid">
+      <article class="detail-card"><div class="detail-icon">✦</div><h3>¿Cómo participar?</h3><ol><li>Selecciona 2 números por boleto.</li><li>Registra tu nombre y teléfono.</li><li>Realiza la transferencia de acuerdo con el total.</li><li>Envía tu comprobante y espera la confirmación.</li></ol></article>
+      <article class="detail-card bank-card"><div class="detail-icon">▤</div><h3>Datos para transferencia</h3><p>Banco del Pacífico</p><strong>Cuenta de ahorros</strong><div class="account-number">1041972171</div><small>Beneficiario: confirmar con el organizador antes de transferir.</small></article>
+      <article class="detail-card"><div class="detail-icon">♧</div><h3>Información del sorteo</h3><p><b>Premio:</b> Una botella de Whisky Grand Old Parr 12 Años.</p><p><b>Fecha:</b> 23 de diciembre de 2026.</p><p><b>Referencia:</b> Lotería Nacional de Navidad, sorteo 7481.</p><p class="contact-line"><b>Contacto:</b> Freddy Peñafiel<br><b>Celular:</b> 0992095271</p></article>
+    </div>
+  </section>
+</main>
+<footer><div class="footer-brand">✦ RIFA NAVIDEÑA 2026</div><p>Organiza: Freddy Peñafiel · 0992095271</p><small>Participación sujeta a las condiciones comunicadas por el organizador y a la normativa aplicable.</small></footer>
+
+<div class="modal-backdrop" id="purchase-modal" hidden>
+  <form class="modal" id="purchase-form">
+    <button type="button" class="modal-close" id="close-modal" aria-label="Cerrar">×</button>
+    <div class="eyebrow dark"><span></span> CASI ESTÁS PARTICIPANDO</div><h2>Datos del comprador</h2>
+    <p class="modal-intro">Tus números se reservarán durante 10 minutos para completar el pago.</p>
+    <label>Nombre completo<input id="buyer-name" required minlength="3" autocomplete="name" placeholder="Tu nombre y apellido"></label>
+    <label>Teléfono / WhatsApp<input id="buyer-phone" required inputmode="tel" autocomplete="tel" placeholder="Ej. 0991234567"></label>
+    <label>Referencia de transferencia <small>(opcional, puedes enviarla por WhatsApp)</small><input id="payment-reference" placeholder="Número de comprobante"></label>
+    <div class="modal-total"><span id="modal-ticket-label">0 boletos</span><strong id="modal-total">$0.00</strong></div>
+    <button class="primary-btn full" id="reserve-submit" type="submit">Reservar y enviar por WhatsApp →</button>
+    <p class="form-message" id="form-message" role="status"></p>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
